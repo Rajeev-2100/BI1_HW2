@@ -38,23 +38,22 @@ app.get('/hotels', async (req,res) => {
   }
 })
 
-async function getDetailByHotelTitle(hotelTitle) {
+async function getDetailByHotelTitle(hotelName) {
   try {
-    const hotel = await Hotel.findOne({title: hotelTitle})
+    const hotel = await Hotel.find({name: hotelName})
     return hotel
   } catch (error) {
     throw error
   }
 }
 
-app.get('/hotels/title/:hotelTitle', async (req,res) => {
+app.get('/hotels/:hotelName', async (req,res) => {
   try {
-    const hotel = await getDetailByHotelTitle(req.params.hotelTitle)
-    if(hotel.length > 0){
+    const hotel = await getDetailByHotelTitle(req.params.hotelName)
+    if(hotel){
       res.status(201).json({message: 'Hotel Details: ', data: hotel})
     }
-    res.status(404).json({error: 'Hotel title not found'})
-
+    res.status(404).json({error: 'Hotel name not found'})
   } catch (error) {
     res.status(500).json({Error: 'Failed to fetch hotel details'})
   }

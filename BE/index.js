@@ -47,17 +47,45 @@ async function getDetailByHotelTitle(hotelName) {
   }
 }
 
-app.get('/hotels/:hotelName', async (req,res) => {
+app.get('/hotels/name/:hotelName', async (req, res) => {
   try {
-    const hotel = await getDetailByHotelTitle(req.params.hotelName)
-    if(hotel){
-      res.status(201).json({message: 'Hotel Details: ', data: hotel})
+    const hotel = await getDetailByHotelTitle(req.params.hotelName);
+
+    if (!hotel || hotel.length === 0) {
+      return res.status(404).json({ error: 'Hotel name not found' });
     }
-    res.status(404).json({error: 'Hotel name not found'})
+
+    res.status(200).json({ message: 'Hotel Details', data: hotel });
+
   } catch (error) {
-    res.status(500).json({Error: 'Failed to fetch hotel details'})
+    res.status(500).json({ error: 'Failed to fetch hotel details' });
   }
-})
+});
+
+
+async function createNewHotel (newHotel){
+  try {
+    const hotel = new Hotel(newHotel)
+    return await hotel.save()
+  } catch (error) {
+    throw error
+  }
+}
+
+app.post('/hotels', async (req, res) => {
+  try {
+    const hotel = await createNewHotel(req.body);
+
+    if (!hotel) {
+      return res.status(404).json({ error: 'Check the data again' });
+    }
+
+    res.status(201).json(hotel);
+
+  } catch (error) {
+    res.status(500).json({ error: 'Failed to add New Hotel' });
+  }
+});
 
 
 const PORT = 3001

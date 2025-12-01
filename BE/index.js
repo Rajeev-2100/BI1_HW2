@@ -1,10 +1,20 @@
-const { get } = require('mongoose')
+const cors = require('cors')
 const { initializeDatabase } = require('./db/db.connect')
 const Hotel = require('./models/hotels.model')
 
 const express = require('express')
 
 const app = express()
+
+const corsOptions = {
+  origin: "*",
+  credentials: true,
+  optionSuccessStatus: 200,
+};
+
+app.use(cors(corsOptions));
+
+
 
 initializeDatabase()
 

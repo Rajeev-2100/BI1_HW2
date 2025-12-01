@@ -87,6 +87,29 @@ app.post('/hotels', async (req, res) => {
   }
 });
 
+async function HotelDeleteById(hotelId){
+  try {
+    const hotel = await Hotel.findByIdAndDelete(hotelId)
+    return hotel
+  } catch (error) {
+    throw error
+  }
+}
+
+app.delete("/hotels/:hotelId", async (req, res) => {
+  try {
+    const hotel = await HotelDeleteById(req.params.hotelId);
+    if (hotel) {
+      res.status(201).json({ message: "Hotel Data deleted successfully: ", data: hotel });
+    } else {
+      res.status(404).json({ error: "Hotel API not found" });
+    }
+  } catch (error) {
+    res.status(500).json({ error: "Failed to Fetch Hotel details" });
+  }
+});
+
+
 
 const PORT = 3001
 
